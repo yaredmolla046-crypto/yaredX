@@ -336,6 +336,61 @@ file:///data/user/0/com.foxdebug.acodefree/files/public/Yared/index-1.HTML</scri
 
   <a href="#coding">Start Learning 🚀</a>
 </section> 
+<section id="playground">
+  <h2>💻 ADVANCED CODING PLAYGROUND</h2>
+  <p>Write HTML, CSS and JavaScript!</p>
+
+  <h3>HTML</h3>
+  <textarea id="htmlCode" rows="6"><h1>Hello YARED TECH!</h1>
+<p>My first website.</p></textarea>
+
+  <h3>CSS</h3>
+  <textarea id="cssCode" rows="6">body {
+  background: #101d36;
+  color: white;
+  text-align: center;
+}</textarea>
+
+  <h3>JavaScript</h3>
+  <textarea id="jsCode" rows="6">alert("Welcome to YARED TECH!");</textarea>
+
+  <button onclick="runAdvancedCode()">▶ RUN CODE</button>
+
+  <h3>LIVE RESULT</h3>
+  <iframe id="advancedResult"
+    title="Coding result"
+    sandbox="allow-scripts"
+    style="width:100%; height:250px; background:white; border:2px solid #00e5ff; border-radius:12px;">
+  </iframe>
+</section>
+
+<script>
+function runAdvancedCode() {
+  const html = document.getElementById("htmlCode").value;
+  const css = document.getElementById("cssCode").value;
+  const js = document.getElementById("jsCode").value;
+
+  const result = document.getElementById("advancedResult");
+
+  result.srcdoc = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <style>${css}</style>
+    </head>
+    <body>
+      ${html}
+      <script>${js}<\/script>
+    </body>
+    </html>
+  `;
+}
+</script>
+function runCode() {
+  const code = document.getElementById("codeEditor").value;
+  document.getElementById("result").srcdoc = code;
+}
+</>
 </body>
 </html>
 
