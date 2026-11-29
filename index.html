@@ -76,10 +76,141 @@ button:hover {
 footer {
   padding: 20px;
   color: #94A3B8;
+}.welcome {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle, #12345a, #080d1c 70%);
+  border-radius: 25px;
+}
+
+.welcome h1 {
+  font-size: 42px;
+  animation: glow 2s infinite alternate;
+}
+
+.welcome p {
+  color: #b8d9ed;
+  font-size: 18px;
+}
+
+.welcome a {
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #00e5ff; }
+  to { text-shadow: 0 0 25px #00e5ff; }
+}
+
+@keyframes float {
+  50% { transform: translateY(-6px); }
 }
 </style>
 </head>
+<style>
+body {
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
 
+h1, h2 {
+  color: #00e5ff;
+  text-align: center;
+}
+
+.ai-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.ai-card {
+  background: #18233d;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #00e5ff;
+  transition: 0.3s;
+}
+
+.ai-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px #00e5ff55;
+}
+
+a {
+  color: #00e5ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover {
+  color: white;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #080d1c, #101d36);
+  color: #ffffff;
+}
+
+section {
+  padding: 45px 20px;
+  margin: 25px auto;
+  border-radius: 20px;
+}
+
+h1 {
+  font-size: 38px;
+  text-shadow: 0 0 15px #00e5ff;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.ai-card {
+  background: linear-gradient(145deg, #172642, #0d1528);
+  border: 1px solid #00d9ff;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 5px 20px #0008;
+  transition: 0.3s ease;
+}
+
+.ai-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px #00d9ff44;
+}
+
+a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #00cfff;
+  color: #07111f;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 29px;
+  }
+
+  section {
+    padding: 25px 12px;
+  }
+}  
+</style>
 <body>
 
 <header>⚡ YARED TECH</header>
@@ -198,6 +329,13 @@ file:///data/user/0/com.foxdebug.acodefree/files/public/Yared/index-1.HTML</scri
 
   </div>
 </section>
+ <section class="welcome">
+  <h1>WELCOME TO YARED TECH</h1>
+
+  <p>Explore Technology. Learn Coding. Build Your Future.</p>
+
+  <a href="#coding">Start Learning 🚀</a>
+</section> 
 </body>
 </html>
 
