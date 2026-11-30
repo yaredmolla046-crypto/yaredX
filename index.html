@@ -109,6 +109,72 @@ footer {
 @keyframes float {
   50% { transform: translateY(-6px); }
 }
+  @media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav a,
+  #themeButton {
+    text-align: center;
+    width: auto;
+  }
+
+  .ai-container {
+    grid-template-columns: 1fr;
+  }
+
+  input,
+  textarea,
+  button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  iframe {
+    max-width: 100%;
+  }
+}
+  #yaredx-ai {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+#yaredx-ai .ai-card {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #00e5ff;
+  border-radius: 15px;
+}
+
+#chatMessages {
+  min-height: 150px;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 15px;
+  background: #080d1c;
+  color: white;
+  border-radius: 10px;
+}
+
+#userMessage {
+  width: 70%;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+#yaredx-ai button {
+  padding: 12px 20px;
+  background: #00e5ff;
+  color: #080d1c;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
 </style>
 </head>
 <style>
@@ -283,12 +349,48 @@ body.light-mode #siteSearch {
   background: white;
   color: #172033;
 }
+#progress {
+  text-align: center;
+}
+
+#progress .ai-card {
+  margin: 15px auto;
+  max-width: 500px;
+}
+
+#myProgress {
+  width: 80%;
+  height: 22px;
+  accent-color: #00e5ff;
+}
+
+#progressText {
+  color: #00e5ff;
+  font-weight: bold;
+  font-size: 20px;
+}  
+  footer {
+  background: #080d1c;
+  color: #00e5ff;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+  border-top: 2px solid #00e5ff;
+  border-radius: 15px;
+}
+
+footer p {
+  color: #b8d9ed;
+  margin: 10px;
+}
 </style>
 <body>
 
 <header>⚡ YARED TECH</header>
 <nav>
   <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
   <a href="#dashboard">Dashboard</a>
   <a href="#coding">Coding</a>
   <a href="#ai-tools">AI Tools</a>
@@ -299,9 +401,10 @@ body.light-mode #siteSearch {
   <input
   type="text"
   id="siteSearch"
-  placeholder="🔍 Search YARED TECH..."
+  placeholder="🔍 Search YaredX..."
   onkeyup="searchSite()"
 >
+  <a href="#progress">My Progress 🏆</a>
 </nav>
 <section class="hero">
 
@@ -418,7 +521,7 @@ file:///data/user/0/com.foxdebug.acodefree/files/public/Yared/index-1.HTML</scri
   </div>
 </section>
  <section class="welcome">
-  <h1>WELCOME TO YARED TECH</h1>
+  placeholder="🔍 Search YaredX..."
 
   <p>Explore Technology. Learn Coding. Build Your Future.</p>
 
@@ -480,7 +583,7 @@ function runCode() {
 }
 </>
   <section id="dashboard">
-  <h2>👨‍💻 YARED TECH DASHBOARD</h2>
+  <h2>👨‍💻 YaredX DASHBOARD</h2>
   <p>Welcome to your learning space!</p>
 
   <div class="ai-container">
@@ -540,8 +643,9 @@ function loginUser() {
     message.textContent = "Please enter your username!";
   } else {
 message.textContent =
-  "Welcome to YARED TECH, " + username + "!";
-
+  "Welcome to YAREDX, " + username + "!";
+<h1>🚀 WELCOME TO YaredX</h1>
+<p>Innovate. Create. Inspire.</p>
 document.getElementById("dashboard").scrollIntoView({
   behavior: "smooth"
 });
@@ -560,6 +664,7 @@ function toggleTheme() {
     button.textContent = "☀️ Light Mode";
   }
 }
+  
 </script>  
  <script>
 function searchSite() {
@@ -578,12 +683,366 @@ function searchSite() {
   });
 }
 </script> 
+  <section id="progress">
+  <h2>🏆 MY LEARNING PROGRESS</h2>
+  <p>Track your coding journey!</p>
+
+  <div class="ai-card">
+    <h3>🌐 HTML</h3>
+    <input type="checkbox" onchange="updateProgress()">
+    HTML Completed
+  </div>
+
+  <div class="ai-card">
+    <h3>🎨 CSS</h3>
+    <input type="checkbox" onchange="updateProgress()">
+    CSS Completed
+  </div>
+
+  <div class="ai-card">
+    <h3>⚡ JavaScript</h3>
+    <input type="checkbox" onchange="updateProgress()">
+    JavaScript Completed
+  </div>
+
+  <h3>Overall Progress</h3>
+  <progress id="myProgress" value="0" max="100"></progress>
+  <p id="progressText">0% Completed</p>
+    <p id="completedCount">0 of 3 courses completed</p>
+    <button onclick="resetProgress()">
+  🔄 RESET PROGRESS
+</button>
+</section>
+ <script>
+function updateProgress() {
+  const boxes = document.querySelectorAll(
+    "#progress input[type='checkbox']"
+  );
+
+  let completed = 0;
+
+  boxes.forEach(box => {
+    if (box.checked) {
+      completed++;
+      localStorage.setItem(
+  "progress_" + Array.from(boxes).indexOf(box),
+  box.checked
+);
+    }
+  });
+
+  const percent = (completed / boxes.length) * 100;
+
+  document.getElementById("myProgress").value = percent;
+
+  document.getElementById("progressText").textContent =
+    percent + "% Completed";
+ const savedBoxes = document.querySelectorAll(
+  "#progress input[type='checkbox']"
+);
+
+savedBoxes.forEach((box, index) => {
+  box.checked =
+    localStorage.getItem("progress_" + index) === "true";
+});
+
+updateProgress();
+  document.getElementById("completedCount").textContent =
+  completed + " of 3 courses completed";
+}
+   function resetProgress() {
+  const boxes = document.querySelectorAll(
+    "#progress input[type='checkbox']"
+  );
+
+  boxes.forEach((box, index) => {
+    box.checked = false;
+    localStorage.removeItem("progress_" + index);
+  });
+
+  updateProgress();
+}
+   function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const messages = document.getElementById("chatMessages");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const user = document.createElement("p");
+  user.textContent = "👤 You: " + text;
+  messages.appendChild(user);
+
+  const reply = document.createElement("p");
+  reply.textContent = "🤖 YaredX AI: Message received!";
+  messages.appendChild(reply);
+
+  input.value = "";
+}
+ function startTicTacToe() {
+  const game = document.getElementById("ticTacToeGame");
+
+  game.innerHTML = `
+    <h3>Tic-Tac-Toe ❌⭕</h3>
+    <p id="gameStatus">Player X's turn</p>
+    <div style="display:grid;grid-template-columns:repeat(3,80px);gap:5px">
+      ${Array.from({length:9}, (_,i) =>
+        `<button id="cell${i}" onclick="playMove(${i})"
+        style="height:80px;font-size:30px"></button>`
+      ).join("")}
+    </div>
+    <button onclick="startTicTacToe()">Restart 🔄</button>
+  `;
+
+  window.board = Array(9).fill("");
+  window.currentPlayer = "X";
+  window.gameOver = false;
+}
+
+function playMove(i) {
+  if (window.board[i] || window.gameOver) return;
+
+  window.board[i] = window.currentPlayer;
+  document.getElementById("cell" + i).textContent = window.currentPlayer;
+
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  if (wins.some(line => line.every(n => window.board[n] === window.currentPlayer))) {
+    document.getElementById("gameStatus").textContent =
+      "🎉 Player " + window.currentPlayer + " Wins!";
+    window.gameOver = true;
+    return;
+  }
+
+  if (window.board.every(x => x !== "")) {
+    document.getElementById("gameStatus").textContent = "🤝 Draw!";
+    window.gameOver = true;
+    return;
+  }
+
+  window.currentPlayer = window.currentPlayer === "X" ? "O" : "X";
+  document.getElementById("gameStatus").textContent =
+    "Player " + window.currentPlayer + "'s turn";
+}  
+   function startSnakeGame() {
+  const area = document.getElementById("snakeGame");
+
+  area.innerHTML = `
+    <h3>🐍 Snake Game</h3>
+    <p>Score: <span id="snakeScore">0</span></p>
+    <canvas id="snakeCanvas" width="300" height="300"
+      style="background:#111;border:3px solid lime;max-width:100%">
+    </canvas>
+    <div style="margin-top:10px">
+      <button onclick="changeSnakeDirection('up')">⬆️</button><br>
+      <button onclick="changeSnakeDirection('left')">⬅️</button>
+      <button onclick="changeSnakeDirection('down')">⬇️</button>
+      <button onclick="changeSnakeDirection('right')">➡️</button>
+    </div>
+    <button onclick="startSnakeGame()">Restart 🔄</button>
+  `;
+
+  const canvas = document.getElementById("snakeCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let snake = [{x:150,y:150}];
+  let food = {x:50,y:50};
+  let direction = "right";
+  let score = 0;
+  let timer;
+
+  window.changeSnakeDirection = function(d) {
+    const opposite = {
+      up:"down", down:"up",
+      left:"right", right:"left"
+    };
+    if (d !== opposite[direction]) direction = d;
+  };
+
+  function draw() {
+    ctx.fillStyle = "#111";
+    ctx.fillRect(0,0,300,300);
+
+    ctx.fillStyle = "lime";
+    snake.forEach(p => ctx.fillRect(p.x,p.y,10,10));
+
+    ctx.fillStyle = "red";
+    ctx.fillRect(food.x,food.y,10,10);
+
+    let head = {...snake[0]};
+
+    if(direction==="right") head.x+=10;
+    if(direction==="left") head.x-=10;
+    if(direction==="up") head.y-=10;
+    if(direction==="down") head.y+=10;
+
+    if(head.x<0 || head.x>=300 || head.y<0 || head.y>=300 ||
+       snake.some(p=>p.x===head.x && p.y===head.y)) {
+      clearInterval(timer);
+      alert("Game Over! Your score: " + score);
+      return;
+    }
+
+    snake.unshift(head);
+
+    if(head.x===food.x && head.y===food.y) {
+      score++;
+      document.getElementById("snakeScore").textContent=score;
+      food={
+        x:Math.floor(Math.random()*30)*10,
+        y:Math.floor(Math.random()*30)*10
+      };
+    } else {
+      snake.pop();
+    }
+  }
+
+  timer = setInterval(draw,130);
+}
+   function startRPS() {
+  const game = document.getElementById("rpsGame");
+
+  game.innerHTML = `
+    <h3>✊ Rock Paper Scissors</h3>
+    <p>Choose your move!</p>
+
+    <button onclick="playRPS('Rock')">✊ Rock</button>
+    <button onclick="playRPS('Paper')">📄 Paper</button>
+    <button onclick="playRPS('Scissors')">✂️ Scissors</button>
+
+    <h3 id="rpsResult">Let's Play!</h3>
+    <p id="rpsScore">Your Score: 0 | Computer: 0</p>
+  `;
+
+  window.rpsPlayerScore = 0;
+  window.rpsComputerScore = 0;
+}
+
+function playRPS(player) {
+  const choices = ["Rock", "Paper", "Scissors"];
+  const computer = choices[Math.floor(Math.random() * 3)];
+
+  let result = "";
+
+  if (player === computer) {
+    result = "🤝 Draw!";
+  } else if (
+    (player === "Rock" && computer === "Scissors") ||
+    (player === "Paper" && computer === "Rock") ||
+    (player === "Scissors" && computer === "Paper")
+  ) {
+    result = "🎉 You Win!";
+    window.rpsPlayerScore++;
+  } else {
+    result = "😃 Computer Wins!";
+    window.rpsComputerScore++;
+  }
+
+  document.getElementById("rpsResult").textContent =
+    "You: " + player + " | Computer: " + computer + " — " + result;
+
+  document.getElementById("rpsScore").textContent =
+    "Your Score: " + window.rpsPlayerScore +
+    " | Computer: " + window.rpsComputerScore;
+}
+</script> 
+  <section id="about">
+  <h2>🌟 ABOUT YaredX</h2>
+
+  <div class="ai-card">
+    <p>
+      YaredX is a technology learning platform.
+    </p>
+
+    <p>
+      Our mission is to help beginners learn coding,
+      explore Artificial Intelligence and build projects.
+    </p>
+
+    <p>
+      Learn Today. Build Tomorrow.
+    </p>
+  </div>
+</section>
+  <section id="contact">
+  <h2>📩 CONTACT YaredX</h2>
+
+  <div class="ai-card">
+    <p>Have a question or suggestion?</p>
+    <p>More contact options coming soon!</p>
+  </div>
+</section>
+ <footer>
+  <h2>YaredX</h2>
+  <p>Explore Technology. Learn Coding. Build Your Future.</p>
+  <p>Created by Yared.</p>
+  <p>© 2026 YARED TECH. All Rights Reserved.</p>
+</footer> 
+ <section id="yaredx-ai">
+  <h2>🤖 YaredX AI Assistant</h2>
+
+  <div class="ai-card">
+    <div id="chatMessages">
+      <p>🤖 Welcome to YaredX AI!</p>
+      <p>How can I help you today?</p>
+    </div>
+
+    <input
+      type="text"
+      id="userMessage"
+      placeholder="Ask me anything..."
+    >
+
+    <button onclick="sendMessage()">
+      Send 🚀
+    </button>
+  </div>
+</section>
+ <section id="game-zone">
+  <h2>🎮 YaredX Game Zone</h2>
+  <p>Play Games and Have Fun!</p>
+
+  <div class="ai-container">
+
+    <div class="ai-card">
+      <h3>❌⭕ Tic-Tac-Toe</h3>
+      <p>Challenge your friend!</p>
+      <button onclick="startTicTacToe()">
+        Play Now
+      </button>
+    </div>
+<div class="ai-card">
+  <h3>🐍 Snake Game</h3>
+  <p>Play the Snake Game!</p>
+  <button onclick="startSnakeGame()">Play Now</button>
+</div>
+
+<div id="snakeGame"></div>
+  
+
+
+    <div class="ai-card">
+  <h3>✊ Rock Paper Scissors</h3>
+  <p>Challenge the Computer!</p>
+  <button onclick="startRPS()">Play Now</button>
+</div>
+
+<div id="rpsGame"></div>
+
+  </div>
+
+  <div id="ticTacToeGame"></div>
+</section> 
 </body>
 </html>
 
-<section id="contact">
+<section id="contact"
   <h2>Contact Us</h2>
-  <p>Have a question? Contact Yared Tech!</p>
+  <p>Have a question? Contact YaredX!</p>
 
   <a href="mailto:yaredtech@example.com">
     Send Us an Email
