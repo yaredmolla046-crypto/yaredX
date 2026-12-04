@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="YaredX is a technology learning platform to explore coding, practice web development, learn about AI, and build creative projects.">
+  <meta name="keywords" content="YaredX, learn coding, HTML, CSS, JavaScript, web development, AI learning, technology">
+  <meta name="author" content="Yared Molla">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#081226">
+  <link rel="canonical" href="https://yaredmolla046-crypto.github.io/yaredX/">
+  <meta property="og:title" content="YaredX | Learn, Create, Innovate">
+  <meta property="og:description" content="Explore technology, learn coding, practice and build your future with YaredX.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yaredmolla046-crypto.github.io/yaredX/">
+  <title>YaredX | Learn Coding, Explore Technology & Build Projects</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#081226; --surface:#101f3b; --surface2:#172b4d;
+      --text:#f4f8ff; --muted:#b7c6dc; --accent:#42e8f5;
+      --accent2:#168fbd; --border:#284365; --shadow:0 12px 35px #0004;
+    }
+    body.light {
+      color-scheme:light;
+      --bg:#f3f7fc; --surface:#fff; --surface2:#e8f0fa;
+      --text:#14233b; --muted:#52647d; --accent:#007f9e;
+      --accent2:#087fa7; --border:#cbd8e8; --shadow:0 10px 25px #17365b16;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Arial,sans-serif; transition:background .2s,color .2s; }
+    a { color:var(--accent); }
+    button,input,textarea,select { font:inherit; }
+    button,.button { border:0; border-radius:10px; padding:11px 16px; background:var(--accent2); color:white; cursor:pointer; font-weight:700; text-decoration:none; display:inline-block; }
+    button:hover,.button:hover { filter:brightness(1.12); }
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .site-header { background:linear-gradient(120deg,#101f3b,#123c60); padding:28px 16px; text-align:center; }
+    .brand { font-size:clamp(32px,6vw,48px); font-weight:900; letter-spacing:2px; color:#62efff; margin:0; }
+    .tagline { color:#d1e8f7; margin:3px 0 0; }
+    .nav-wrap { position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); }
+    nav { max-width:1150px; margin:auto; padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; }
+    nav a { color:var(--text); text-decoration:none; padding:8px 10px; border-radius:8px; font-size:14px; }
+    nav a:hover { background:var(--surface2); color:var(--accent); }
+    .nav-tools { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
+    .nav-tools input { width:145px; }
+    input,textarea,select { max-width:100%; border:1px solid var(--border); border-radius:9px; background:var(--bg); color:var(--text); padding:11px; }
+    main { width:min(1100px,94%); margin:auto; }
+    section { padding:48px 0; }
+    .hero { text-align:center; padding:75px 18px 65px; }
+    .hero h2 { font-size:clamp(30px,6vw,52px); line-height:1.15; margin:0 auto 16px; max-width:850px; }
+    .hero p { color:var(--muted); font-size:18px; max-width:700px; margin:10px auto 22px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:2px; font-size:13px; font-weight:bold; }
+    h2.section-title { text-align:center; font-size:clamp(25px,4vw,34px); margin:0 0 8px; }
+    .section-intro { text-align:center; color:var(--muted); margin:0 auto 24px; max-width:720px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:21px; box-shadow:var(--shadow); }
+    .card h3 { margin:0 0 8px; color:var(--accent); }
+    .card p { color:var(--muted); }
+    .icon { font-size:28px; }
+    .pill { display:inline-block; padding:4px 9px; border:1px solid var(--border); border-radius:99px; color:var(--muted); font-size:12px; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .field { display:block; width:100%; margin:8px 0; }
+    textarea { width:100%; min-height:115px; resize:vertical; font-family:ui-monospace,monospace; }
+    .code-label { color:var(--accent); font-weight:bold; margin:14px 0 4px; }
+    iframe { width:100%; min-height:250px; border:1px solid var(--border); border-radius:12px; background:white; }
+    .progress-track { height:15px; background:var(--surface2); border-radius:99px; overflow:hidden; }
+    .progress-fill { height:100%; width:0; background:linear-gradient(90deg,#168fbd,#42e8f5); transition:width .2s; }
+    .check-row { display:flex; align-items:center; gap:10px; padding:8px 0; color:var(--muted); }
+    .check-row input { width:18px; height:18px; accent-color:var(--accent2); }
+    .chat-log { min-height:140px; max-height:260px; overflow:auto; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; margin:12px 0; }
+    .chat-line { margin:7px 0; padding:8px 10px; border-radius:9px; background:var(--surface2); overflow-wrap:anywhere; }
+    .muted { color:var(--muted); }
+    .notice { border-left:4px solid var(--accent); padding:12px 15px; background:var(--surface2); border-radius:8px; color:var(--muted); }
+    .game-board { display:grid; grid-template-columns:repeat(3, minmax(55px,80px)); gap:6px; justify-content:center; margin:15px 0; }
+    .game-board button { height:70px; font-size:26px; padding:0; }
+    canvas { display:block; max-width:100%; background:#07101d; border:1px solid var(--border); border-radius:8px; margin:12px auto; }
+    footer { background:var(--surface); border-top:1px solid var(--border); margin-top:35px; padding:30px 15px; text-align:center; color:var(--muted); }
+    footer strong { color:var(--accent); }
+    .hidden { display:none !important; }
+    @media(max-width:700px) { .split { grid-template-columns:1fr; } nav { position:static; } .hero { padding:55px 12px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <h1 class="brand">⚡ YaredX</h1>
+  <p class="tagline">Innovate. Create. Inspire.</p>
+</header>
+
+<div class="nav-wrap">
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#courses">Courses</a>
+    <a href="#playground">Playground</a><a href="#assistant">AI Assistant</a>
+    <a href="#progress">Progress</a><a href="#games">Games</a><a href="#about">About</a>
+    <div class="nav-tools">
+      <input id="siteSearch" type="search" placeholder="Search this page" aria-label="Search this page">
+      <button id="themeButton" type="button">☀️ Light mode</button>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <section class="hero" id="home">
+    <p class="eyebrow">Your technology learning space</p>
+    <h2>Explore Technology.<br>Build Your Future.</h2>
+    <p>Learn the foundations of web development, practise coding, discover useful AI tools and turn your ideas into projects.</p>
+    <a class="button" href="#courses">Start learning →</a>
+    <a class="button" href="#playground">Open playground</a>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">What you can do at YaredX</h2>
+    <p class="section-intro">A simple place to learn, experiment and grow your technology skills.</p>
+    <div class="grid">
+      <article class="card"><div class="icon">💻</div><h3>Web development</h3><p>Learn how HTML, CSS and JavaScript work together to create websites.</p></article>
+      <article class="card"><div class="icon">🤖</div><h3>AI discovery</h3><p>Explore AI tools and learn how to use them thoughtfully for study and creativity.</p></article>
+      <article class="card"><div class="icon">🧪</div><h3>Hands-on practice</h3><p>Try your own code in the browser-based coding playground.</p></article>
+      <article class="card"><div class="icon">🎮</div><h3>Learning games</h3><p>Take a break with small games built using JavaScript.</p></article>
+    </div>
+  </section>
+
+  <section id="courses">
+    <h2 class="section-title">Coding learning path</h2>
+    <p class="section-intro">Start with the basics, then practise each topic in the playground.</p>
+    <div class="grid">
+      <article class="card"><span class="pill">Lesson 01</span><h3>🌐 HTML</h3><p>Understand page structure, headings, paragraphs, links, images and forms.</p><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">HTML lessons ↗</a></article>
+      <article class="card"><span class="pill">Lesson 02</span><h3>🎨 CSS</h3><p>Learn colours, spacing, typography, layouts, grids and responsive design.</p><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">CSS lessons ↗</a></article>
+      <article class="card"><span class="pill">Lesson 03</span><h3>⚡ JavaScript</h3><p>Learn variables, conditions, functions, events and interactive web pages.</p><a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">JavaScript lessons ↗</a></article>
+    </div>
+  </section>
+
+  <section id="playground">
+    <h2 class="section-title">Coding playground</h2>
+    <p class="section-intro">Edit the sample HTML, CSS and JavaScript, then run it to see the result.</p>
+    <div class="card">
+      <label class="code-label" for="htmlCode">HTML</label>
+      <textarea id="htmlCode" spellcheck="false"><h1>Hello, YaredX!</h1>
+<p>I am learning to build websites.</p>
+<button onclick="document.getElementById('message').textContent='It works!'">Click me</button>
+<p id="message"></p></textarea>
+      <label class="code-label" for="cssCode">CSS</label>
+      <textarea id="cssCode" spellcheck="false">body {
+  font-family: Arial;
+  text-align: center;
+  background: #eef7ff;
+  color: #123;
+  padding: 20px;
+}
+button { padding: 10px 16px; }</textarea>
+      <label class="code-label" for="jsCode">JavaScript</label>
+      <textarea id="jsCode" spellcheck="false">console.log("Hello from YaredX!");</textarea>
+      <button id="runCode" type="button">▶ Run code</button>
+      <button id="resetCode" type="button">Reset example</button>
+      <h3>Live result</h3>
+      <iframe id="codeResult" title="Your code preview" sandbox="allow-scripts"></iframe>
+      <p class="muted">Your code runs in a separate preview frame. Do not enter private information into code examples.</p>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <h2 class="section-title">YaredX learning assistant</h2>
+    <p class="section-intro">A small offline demo that gives simple starter tips. It is not connected to a real AI service.</p>
+    <div class="card">
+      <div class="notice">Demo mode: replies are generated from built-in examples. A real AI assistant needs a secure backend and an AI provider connection. Never put an API key in this public HTML file.</div>
+      <div id="chatLog" class="chat-log" aria-live="polite"><div class="chat-line"><strong>YaredX:</strong> Hello! Ask me about HTML, CSS, JavaScript or coding.</div></div>
+      <form id="chatForm">
+        <label for="chatInput">Your question</label>
+        <div class="split">
+          <input class="field" id="chatInput" maxlength="300" placeholder="e.g. What is HTML?" required>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="progress">
+    <h2 class="section-title">My learning progress</h2>
+    <p class="section-intro">Tick a course when you finish it. Your progress is saved in this browser on this device.</p>
+    <div class="card">
+      <label class="check-row"><input class="course-check" type="checkbox" data-course="html"> HTML completed</label>
+      <label class="check-row"><input class="course-check" type="checkbox" data-course="css"> CSS completed</label>
+      <label class="check-row"><input class="course-check" type="checkbox" data-course="js"> JavaScript completed</label>
+      <div class="progress-track" aria-label="Course completion"><div id="progressFill" class="progress-fill"></div></div>
+      <p id="progressText" aria-live="polite">0% completed — 0 of 3 courses</p>
+      <button id="resetProgress" type="button">Reset progress</button>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2 class="section-title">Game zone</h2>
+    <p class="section-intro">Small browser games for a little fun and JavaScript practice.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>❌⭕ Tic-Tac-Toe</h3>
+        <p id="ticStatus" aria-live="polite">Player X starts.</p>
+        <div id="ticBoard" class="game-board"></div>
+        <button id="ticReset" type="button">Restart</button>
+      </article>
+      <article class="card">
+        <h3>✊ Rock Paper Scissors</h3>
+        <p>Choose your move:</p>
+        <button class="rps" data-choice="Rock" type="button">✊ Rock</button>
+        <button class="rps" data-choice="Paper" type="button">📄 Paper</button>
+        <button class="rps" data-choice="Scissors" type="button">✂️ Scissors</button>
+        <p id="rpsResult" aria-live="polite">Let's play!</p>
+        <p id="rpsScore">You: 0 | Computer: 0</p>
+      </article>
+      <article class="card">
+        <h3>🐍 Snake</h3>
+        <p>Use the arrow keys on a keyboard, or the buttons below.</p>
+        <canvas id="snakeCanvas" width="240" height="240" aria-label="Snake game board"></canvas>
+        <p id="snakeScore">Score: 0</p>
+        <div>
+          <button class="snake-dir" data-dir="up" type="button">⬆️</button><br>
+          <button class="snake-dir" data-dir="left" type="button">⬅️</button>
+          <button class="snake-dir" data-dir="down" type="button">⬇️</button>
+          <button class="snake-dir" data-dir="right" type="button">➡️</button>
+        </div>
+        <button id="snakeStart" type="button">Start / Restart</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About YaredX</h2>
+    <div class="card">
+      <p>YaredX is a learning project created to make technology and coding easier to explore. It brings beginner-friendly lessons, coding practice and small interactive projects together in one place.</p>
+      <p><strong>Our motto:</strong> Innovate. Create. Inspire.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact and feedback</h2>
+    <div class="card">
+      <p>Have an idea to improve YaredX? You can use the feedback box below to prepare a message.</p>
+      <form id="feedbackForm">
+        <label for="feedback">Your feedback</label>
+        <textarea id="feedback" maxlength="1000" placeholder="Write a suggestion..." required></textarea>
+        <button type="submit">Prepare feedback</button>
+      </form>
+      <p id="feedbackStatus" class="muted" aria-live="polite"></p>
+      <p class="muted">This static website does not send or store feedback on a server yet.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>⚡ YaredX</strong>
+  <p>Innovate. Create. Inspire.</p>
+  <p>Created by Yared Molla</p>
+  <p>© <span id="year"></span> YaredX. All rights reserved.</p>
+  <p><a href="#home">Back to top ↑</a></p>
+</footer>
+
+<script>
+"use strict";
+
+// Theme
+const themeButton = document.getElementById("themeButton");
+if (localStorage.getItem("yaredx-theme") === "light") document.body.classList.add("light");
+function updateThemeButton() {
+  themeButton.textContent = document.body.classList.contains("light") ? "🌙 Dark mode" : "☀️ Light mode";
+}
+updateThemeButton();
+themeButton.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  localStorage.setItem("yaredx-theme", document.body.classList.contains("light") ? "light" : "dark");
+  updateThemeButton();
+});
+
+// Search visible page sections
+document.getElementById("siteSearch").addEventListener("input", (event) => {
+  const term = event.target.value.trim().toLowerCase();
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.toggle("hidden", term !== "" && !section.innerText.toLowerCase().includes(term));
+  });
+});
+
+// Coding playground
+const initialCode = {
+  html: document.getElementById("htmlCode").value,
+  css: document.getElementById("cssCode").value,
+  js: document.getElementById("jsCode").value
+};
+function runCode() {
+  const html = document.getElementById("htmlCode").value;
+  const css = document.getElementById("cssCode").value.replace(/<\/style/gi, "<\\/style");
+  const js = document.getElementById("jsCode").value.replace(/<\/script/gi, "<\\/script");
+  const safeDoc = "<!doctype html><html><head><meta charset='utf-8'><style>" + css +
+    "</style></head><body>" + html + "<script>" + js + "<\/script></body></html>";
+  document.getElementById("codeResult").srcdoc = safeDoc;
+}
+document.getElementById("runCode").addEventListener("click", runCode);
+document.getElementById("resetCode").addEventListener("click", () => {
+  document.getElementById("htmlCode").value = initialCode.html;
+  document.getElementById("cssCode").value = initialCode.css;
+  document.getElementById("jsCode").value = initialCode.js;
+  runCode();
+});
+runCode();
+
+// Learning progress
+const courseChecks = [...document.querySelectorAll(".course-check")];
+function updateProgress() {
+  let done = 0;
+  courseChecks.forEach(box => {
+    box.checked = localStorage.getItem("yaredx-course-" + box.dataset.course) === "true";
+    if (box.checked) done++;
+  });
+  const percent = Math.round(done / courseChecks.length * 100);
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressText").textContent = percent + "% completed — " + done + " of " + courseChecks.length + " courses";
+}
+courseChecks.forEach(box => box.addEventListener("change", () => {
+  localStorage.setItem("yaredx-course-" + box.dataset.course, String(box.checked));
+  updateProgress();
+}));
+document.getElementById("resetProgress").addEventListener("click", () => {
+  courseChecks.forEach(box => localStorage.removeItem("yaredx-course-" + box.dataset.course));
+  updateProgress();
+});
+updateProgress();
+
+// Offline learning assistant demo
+document.getElementById("chatForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.getElementById("chatInput");
+  const question = input.value.trim();
+  if (!question) return;
+  const log = document.getElementById("chatLog");
+  const userLine = document.createElement("div");
+  userLine.className = "chat-line";
+  userLine.textContent = "You: " + question;
+  log.appendChild(userLine);
+
+  const q = question.toLowerCase();
+  let answer = "Try asking about HTML, CSS, JavaScript, or coding. This is an offline demo, so it cannot answer every question.";
+  if (q.includes("html")) answer = "HTML means HyperText Markup Language. It gives a web page its structure, such as headings, paragraphs, images and links.";
+  else if (q.includes("css")) answer = "CSS means Cascading Style Sheets. It controls how a page looks, including colours, fonts, spacing and layout.";
+  else if (q.includes("javascript") || q.includes(" js")) answer = "JavaScript adds behaviour to web pages. It can respond to clicks, validate forms and update page content.";
+  else if (q.includes("website") || q.includes("web page")) answer = "A basic website often uses HTML for structure, CSS for design and JavaScript for interaction.";
+  else if (q.includes("hello") || q.includes("hi")) answer = "Hello! Welcome to YaredX. What coding topic are you learning today?";
+  const reply = document.createElement("div");
+  reply.className = "chat-line";
+  reply.textContent = "YaredX demo: " + answer;
+  log.appendChild(reply);
+  log.scrollTop = log.scrollHeight;
+  input.value = "";
+});
+
+// Feedback preparation only; no server or email is contacted
+document.getElementById("feedbackForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const text = document.getElementById("feedback").value.trim();
+  if (!text) return;
+  document.getElementById("feedbackStatus").textContent =
+    "Your feedback is ready. This demo does not transmit it anywhere yet.";
+});
+
+// Tic-Tac-Toe
+let board, currentPlayer, gameFinished;
+const ticBoard = document.getElementById("ticBoard");
+function resetTicTacToe() {
+  board = Array(9).fill("");
+  currentPlayer = "X";
+  gameFinished = false;
+  document.getElementById("ticStatus").textContent = "Player X starts.";
+  ticBoard.replaceChildren();
+  board.forEach((_, index) => {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.setAttribute("aria-label", "Square " + (index + 1));
+    cell.addEventListener("click", () => playTic(index, cell));
+    ticBoard.appendChild(cell);
+  });
+}
+function playTic(index, cell) {
+  if (gameFinished || board[index]) return;
+  board[index] = currentPlayer;
+  cell.textContent = currentPlayer;
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  if (wins.some(line => line.every(i => board[i] === currentPlayer))) {
+    document.getElementById("ticStatus").textContent = "🎉 Player " + currentPlayer + " wins!";
+    gameFinished = true;
+  } else if (board.every(Boolean)) {
+    document.getElementById("ticStatus").textContent = "It's a draw!";
+    gameFinished = true;
+  } else {
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    document.getElementById("ticStatus").textContent = "Player " + currentPlayer + "'s turn.";
+  }
+}
+document.getElementById("ticReset").addEventListener("click", resetTicTacToe);
+resetTicTacToe();
+
+// Rock Paper Scissors
+let playerScore = 0, computerScore = 0;
+document.querySelectorAll(".rps").forEach(button => button.addEventListener("click", () => {
+  const player = button.dataset.choice;
+  const choices = ["Rock", "Paper", "Scissors"];
+  const computer = choices[Math.floor(Math.random() * choices.length)];
+  let result = "Draw!";
+  if (player !== computer) {
+    const wins = (player === "Rock" && computer === "Scissors") ||
+      (player === "Paper" && computer === "Rock") ||
+      (player === "Scissors" && computer === "Paper");
+    if (wins) { result = "You win!"; playerScore++; }
+    else { result = "Computer wins!"; computerScore++; }
+  }
+  document.getElementById("rpsResult").textContent = "You chose " + player + "; computer chose " + computer + ". " + result;
+  document.getElementById("rpsScore").textContent = "You: " + playerScore + " | Computer: " + computerScore;
+}));
+
+// Snake game
+const canvas = document.getElementById("snakeCanvas");
+const ctx = canvas.getContext("2d");
+const cellSize = 12, cells = canvas.width / cellSize;
+let snake = [], food = {x:10,y:10}, direction = "right", nextDirection = "right", snakeTimer = null, snakePoints = 0, snakeRunning = false;
+function randomFood() {
+  let candidate;
+  do {
+    candidate = {x:Math.floor(Math.random()*cells), y:Math.floor(Math.random()*cells)};
+  } while (snake.some(part => part.x === candidate.x && part.y === candidate.y));
+  return candidate;
+}
+function drawSnake() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#14243a"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#5cf28b";
+  snake.forEach(part => ctx.fillRect(part.x*cellSize+1,part.y*cellSize+1,cellSize-2,cellSize-2));
+  ctx.fillStyle = "#ff6464"; ctx.fillRect(food.x*cellSize+1,food.y*cellSize+1,cellSize-2,cellSize-2);
+}
+function setSnakeDirection(dir) {
+  const opposite = {up:"down",down:"up",left:"right",right:"left"};
+  if (dir !== opposite[direction]) nextDirection = dir;
+}
+function snakeStep() {
+  direction = nextDirection;
+  const head = {...snake[0]};
+  if (direction === "up") head.y--;
+  if (direction === "down") head.y++;
+  if (direction === "left") head.x--;
+  if (direction === "right") head.x++;
+  const ate = head.x === food.x && head.y === food.y;
+  const bodyToCheck = ate ? snake : snake.slice(0,-1);
+  if (head.x < 0 || head.y < 0 || head.x >= cells || head.y >= cells ||
+      bodyToCheck.some(part => part.x === head.x && part.y === head.y)) {
+    stopSnake();
+    document.getElementById("snakeScore").textContent = "Game over! Score: " + snakePoints + ". Press Start / Restart.";
+    return;
+  }
+  snake.unshift(head);
+  if (ate) {
+    snakePoints++;
+    food = randomFood();
+    document.getElementById("snakeScore").textContent = "Score: " + snakePoints;
+  } else snake.pop();
+  drawSnake();
+}
+function stopSnake() {
+  snakeRunning = false;
+  if (snakeTimer) clearInterval(snakeTimer);
+  snakeTimer = null;
+}
+function startSnake() {
+  stopSnake();
+  snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+  direction = "right"; nextDirection = "right"; snakePoints = 0;
+  food = randomFood(); snakeRunning = true;
+  document.getElementById("snakeScore").textContent = "Score: 0";
+  drawSnake();
+  snakeTimer = setInterval(snakeStep, 140);
+}
+document.querySelectorAll(".snake-dir").forEach(button => button.addEventListener("click", () => setSnakeDirection(button.dataset.dir)));
+document.getElementById("snakeStart").addEventListener("click", startSnake);
+document.addEventListener("keydown", event => {
+  const map = {ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
+  if (map[event.key] && snakeRunning) { event.preventDefault(); setSnakeDirection(map[event.key]); }
+});
+snake = [{x:10,y:10}]; drawSnake();
+
+// Footer year
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
