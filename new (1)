@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>YaredSocial</title>
+
+<style>
+:root {
+  --bg:#080d1c;
+  --panel:#111a30;
+  --panel2:#17223d;
+  --text:#f4f7ff;
+  --muted:#91a0bd;
+  --accent:#735cff;
+  --accent2:#16d9d2;
+  --border:#263453;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:.3s;
+}
+body.light {
+  --bg:#f1f4fc;
+  --panel:#fff;
+  --panel2:#e9edfa;
+  --text:#17213a;
+  --muted:#66718a;
+  --border:#dce2f1;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+header {
+  height:72px;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand {display:flex;align-items:center;gap:10px}
+.logo {
+  width:43px;height:43px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#735cff,#16d9d2);
+  display:grid;place-items:center;
+  box-shadow:0 0 22px #735cff66;
+}
+.logo svg {width:29px;height:29px}
+.brand h2 {
+  font-size:21px;
+  margin:0;
+  background:linear-gradient(90deg,#a998ff,#16d9d2);
+  color:transparent;
+  background-clip:text;
+}
+.header-actions {display:flex;gap:10px}
+.icon-btn {
+  width:42px;height:42px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:13px;
+  font-size:19px;
+}
+.container {
+  width:min(1100px,94%);
+  margin:25px auto;
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:22px;
+}
+.sidebar {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:18px;
+  height:max-content;
+  position:sticky;
+  top:92px;
+}
+.nav-btn {
+  width:100%;
+  padding:14px;
+  margin:4px 0;
+  border:0;
+  border-radius:12px;
+  color:var(--muted);
+  background:transparent;
+  text-align:left;
+  font-weight:bold;
+}
+.nav-btn.active,.nav-btn:hover {
+  background:linear-gradient(90deg,#735cff33,#16d9d222);
+  color:var(--text);
+}
+.profile-mini {
+  text-align:center;
+  padding:12px 0 20px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:12px;
+}
+.avatar {
+  width:62px;height:62px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  margin:auto;
+  font-size:27px;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(135deg,#735cff,#16d9d2);
+}
+.profile-mini h3 {margin:10px 0 4px}
+.profile-mini p {margin:0;color:var(--muted);font-size:12px}
+main {min-width:0}
+.page-title {
+  font-size:25px;
+  margin:0 0 18px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:18px;
+  margin-bottom:17px;
+}
+.create-row {display:flex;gap:12px}
+.create-row .avatar {width:43px;height:43px;flex-shrink:0;font-size:19px}
+textarea,input {
+  width:100%;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  outline:none;
+}
+textarea:focus,input:focus {border-color:var(--accent)}
+textarea {resize:vertical;min-height:75px}
+.primary {
+  border:0;
+  color:white;
+  background:linear-gradient(100deg,#735cff,#4e8dff);
+  padding:12px 19px;
+  border-radius:12px;
+  font-weight:bold;
+}
+.primary:hover {filter:brightness(1.12)}
+.post-head {
+  display:flex;align-items:center;gap:11px;
+}
+.post-head .avatar {width:43px;height:43px;font-size:18px}
+.post-head h4 {margin:0 0 5px}
+.post-head small {color:var(--muted)}
+.post-text {
+  line-height:1.65;
+  margin:17px 0;
+  overflow-wrap:anywhere;
+}
+.post-actions {
+  display:flex;gap:9px;
+  border-top:1px solid var(--border);
+  padding-top:13px;
+}
+.action {
+  border:0;
+  background:var(--panel2);
+  color:var(--muted);
+  padding:10px 14px;
+  border-radius:10px;
+}
+.action.liked {color:#ff5b8a}
+.comment-area {margin-top:12px;display:none}
+.comment-area.show {display:flex;gap:8px}
+.comment-area input {min-width:0}
+.comment-list {
+  margin-top:10px;
+  color:var(--muted);
+  font-size:13px;
+}
+.comment-item {
+  background:var(--panel2);
+  padding:9px 12px;
+  border-radius:10px;
+  margin-top:7px;
+}
+.empty {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+.profile-cover {
+  height:120px;
+  border-radius:16px;
+  background:linear-gradient(120deg,#735cff,#16d9d2);
+}
+.profile-info {text-align:center;margin-top:-35px}
+.profile-info .avatar {
+  width:80px;height:80px;
+  border:5px solid var(--panel);
+}
+.profile-info h2 {margin:10px 0 5px}
+.profile-info p {color:var(--muted)}
+.search-box {margin-bottom:16px}
+.page {display:none}
+.page.active {display:block}
+.bottom-nav {display:none}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px;
+}
+@media(max-width:700px) {
+  header {padding:0 4%}
+  .container {
+    display:block;
+    width:94%;
+    margin:18px auto 85px;
+  }
+  .sidebar {display:none}
+  .bottom-nav {
+    display:flex;
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:var(--panel);
+    border-top:1px solid var(--border);
+    justify-content:space-around;
+    padding:10px 3px;
+    z-index:20;
+  }
+  .bottom-nav button {
+    border:0;background:none;
+    color:var(--muted);
+    font-size:20px;
+    padding:7px;
+  }
+  .bottom-nav button.active {color:#9b8cff}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M8 29V11L20 25L32 11V29"
+          stroke="white" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2>YaredSocial</h2>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="toggleTheme()">☀️</button>
+    <button class="icon-btn" onclick="showPage('profile')">👤</button>
+  </div>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+  <div class="profile-mini">
+    <div class="avatar" id="sideAvatar">Y</div>
+    <h3 id="sideName">Yared</h3>
+    <p>Welcome to YaredSocial</p>
+  </div>
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">🏠 Home</button>
+  <button class="nav-btn" data-page="search" onclick="showPage('search')">🔍 Explore</button>
+  <button class="nav-btn" data-page="create" onclick="showPage('create')">➕ Create Post</button>
+  <button class="nav-btn" data-page="notifications" onclick="showPage('notifications')">🔔 Notifications</button>
+  <button class="nav-btn" data-page="profile" onclick="showPage('profile')">👤 My Profile</button>
+</aside>
+
+<main>
+
+<section class="page active" id="home">
+  <h1 class="page-title">Your Feed ✨</h1>
+
+  <div class="card">
+    <div class="create-row">
+      <div class="avatar" id="homeAvatar">Y</div>
+      <textarea id="quickPost" placeholder="What's happening today?"></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px">
+      <button class="primary" onclick="publishQuick()">Share Post 🚀</button>
+    </div>
+  </div>
+
+  <div id="feed"></div>
+</section>
+
+<section class="page" id="create">
+  <h1 class="page-title">Create Something ✨</h1>
+  <div class="card">
+    <h3>Share your thoughts</h3>
+    <textarea id="newPost" placeholder="Write something amazing..." rows="5"></textarea>
+    <button class="primary" style="width:100%;margin-top:14px" onclick="publishPost()">Publish Post 🚀</button>
+  </div>
+</section>
+
+<section class="page" id="search">
+  <h1 class="page-title">Explore 🔍</h1>
+  <input class="search-box" id="searchInput" placeholder="Search posts..." oninput="renderSearch()">
+  <div id="searchResults"></div>
+</section>
+
+<section class="page" id="notifications">
+  <h1 class="page-title">Notifications 🔔</h1>
+  <div class="card empty">
+    <div style="font-size:40px">🔔</div>
+    <h3>You're all caught up!</h3>
+    <p>New notifications will appear here.</p>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <h1 class="page-title">My Profile 👤</h1>
+  <div class="card">
+    <div class="profile-cover"></div>
+    <div class="profile-info">
+      <div class="avatar" id="profileAvatar">Y</div>
+      <h2 id="profileName">Yared</h2>
+      <p>Member of YaredSocial</p>
+    </div>
+    <div style="margin-top:25px">
+      <label for="nameInput">Your display name</label>
+      <input id="nameInput" placeholder="Enter your name" maxlength="30">
+      <button class="primary" style="width:100%;margin-top:12px" onclick="saveName()">Save Profile</button>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="home" onclick="showPage('home')">🏠</button>
+  <button data-page="search" onclick="showPage('search')">🔍</button>
+  <button data-page="create" onclick="showPage('create')">➕</button>
+  <button data-page="notifications" onclick="showPage('notifications')">🔔</button>
+  <button data-page="profile" onclick="showPage('profile')">👤</button>
+</nav>
+
+<footer>© 2026 YaredSocial · Connect with creativity.</footer>
+
+<script>
+let userName = localStorage.getItem("ys_name") || "Yared";
+let posts = JSON.parse(localStorage.getItem("ys_posts") || "null");
+
+if (!posts) {
+  posts = [
+    {
+      id:1,
+      name:"YaredSocial",
+      text:"Welcome to YaredSocial! 🚀 Share your ideas, connect and explore.",
+      likes:2,
+      liked:false,
+      comments:[]
+    },
+    {
+      id:2,
+      name:"Yared",
+      text:"A new journey begins. Let's build something amazing! ✨",
+      likes:1,
+      liked:false,
+      comments:[]
+    }
+  ];
+}
+
+function savePosts() {
+  localStorage.setItem("ys_posts",JSON.stringify(posts));
+}
+
+function avatarLetter(name) {
+  return (name.trim()[0] || "Y").toUpperCase();
+}
+
+function updateProfile() {
+  document.getElementById("sideName").textContent=userName;
+  document.getElementById("profileName").textContent=userName;
+  document.getElementById("sideAvatar").textContent=avatarLetter(userName);
+  document.getElementById("homeAvatar").textContent=avatarLetter(userName);
+  document.getElementById("profileAvatar").textContent=avatarLetter(userName);
+  document.getElementById("nameInput").value=userName;
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+
+  if(page==="home") renderFeed();
+  if(page==="search") renderSearch();
+  window.scrollTo(0,0);
+}
+
+function publishQuick() {
+  const input=document.getElementById("quickPost");
+  const value=input.value.trim();
+  if(!value) return alert("Please write something first!");
+  addPost(value);
+  input.value="";
+  showPage("home");
+}
+
+function publishPost() {
+  const input=document.getElementById("newPost");
+  const value=input.value.trim();
+  if(!value) return alert("Please write something first!");
+  addPost(value);
+  input.value="";
+  showPage("home");
+}
+
+function addPost(value) {
+  posts.unshift({
+    id:Date.now(),
+    name:userName,
+    text:value,
+    likes:0,
+    liked:false,
+    comments:[]
+  });
+  savePosts();
+  renderFeed();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function postHTML(post) {
+  return `
+  <article class="card">
+    <div class="post-head">
+      <div class="avatar">${escapeHTML(avatarLetter(post.name))}</div>
+      <div>
+        <h4>${escapeHTML(post.name)}</h4>
+        <small>YaredSocial member · Public</small>
+      </div>
+    </div>
+
+    <div class="post-text">${escapeHTML(post.text).replace(/\n/g,"<br>")}</div>
+
+    <div class="post-actions">
+      <button class="action ${post.liked?"liked":""}" onclick="likePost(${post.id})">
+        ${post.liked?"❤️":"🤍"} ${post.likes}
+      </button>
+      <button class="action" onclick="toggleComments(${post.id})">
+        💬 ${post.comments.length}
+      </button>
+    </div>
+
+    <div class="comment-area" id="comments-${post.id}">
+      <input id="comment-${post.id}" placeholder="Write a comment...">
+      <button class="primary" onclick="addComment(${post.id})">Send</button>
+    </div>
+    <div class="comment-list">
+      ${post.comments.map(c=>`
+        <div class="comment-item">
+          <b>${escapeHTML(c.name)}:</b> ${escapeHTML(c.text)}
+        </div>`).join("")}
+    </div>
+  </article>`;
+}
+
+function renderFeed() {
+  document.getElementById("feed").innerHTML =
+    posts.length ? posts.map(postHTML).join("") :
+    '<div class="card empty">No posts yet. Be the first! ✨</div>';
+}
+
+function likePost(id) {
+  const post=posts.find(p=>p.id===id);
+  if(!post) return;
+  post.liked=!post.liked;
+  post.likes+=post.liked?1:-1;
+  savePosts();
+  renderFeed();
+  renderSearch();
+}
+
+function toggleComments(id) {
+  const box=document.getElementById("comments-"+id);
+  if(box) box.classList.toggle("show");
+}
+
+function addComment(id) {
+  const input=document.getElementById("comment-"+id);
+  const value=input.value.trim();
+  if(!value) return;
+  const post=posts.find(p=>p.id===id);
+  if(!post) return;
+  post.comments.push({name:userName,text:value});
+  savePosts();
+  renderFeed();
+  renderSearch();
+}
+
+function renderSearch() {
+  const input=document.getElementById("searchInput");
+  if(!input) return;
+  const term=input.value.toLowerCase();
+  const found=posts.filter(p=>
+    p.text.toLowerCase().includes(term) ||
+    p.name.toLowerCase().includes(term)
+  );
+  document.getElementById("searchResults").innerHTML =
+    found.length ? found.map(postHTML).join("") :
+    '<div class="card empty">No matching posts found.</div>';
+}
+
+function saveName() {
+  const value=document.getElementById("nameInput").value.trim();
+  if(!value) return alert("Enter a name first!");
+  userName=value.slice(0,30);
+  localStorage.setItem("ys_name",userName);
+  updateProfile();
+  renderFeed();
+  alert("Profile updated!");
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem(
+    "ys_theme",
+    document.body.classList.contains("light")?"light":"dark"
+  );
+}
+
+if(localStorage.getItem("ys_theme")==="light") {
+  document.body.classList.add("light");
+}
+
+updateProfile();
+renderFeed();
+</script>
+</body>
+</html>
